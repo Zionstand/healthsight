@@ -25,7 +25,7 @@ export const SectionCard = ({ title, number, icon, bgColor }: Props) => {
 					<CardDescription className="text-white font-medium text-sm">
 						{title}
 					</CardDescription>
-					<CardTitle className="text-white text-4xl font-semibold tabular-nums @[250px]/card:text-3xl">
+					<CardTitle className="text-white text-4xl font-semibold tabular-nums @[250px]/card:text-3xl mt-2.5">
 						{number}
 					</CardTitle>
 				</div>

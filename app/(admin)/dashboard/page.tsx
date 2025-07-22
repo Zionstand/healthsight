@@ -1,12 +1,124 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionCards } from "../_components/sidebar/section-cards";
+import { Badge } from "@/components/ui/badge";
 
 export default function Page() {
 	return (
-		<div className="flex flex-1 flex-col">
-			<div className="@container/main flex flex-1 flex-col gap-2">
-				<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-					<SectionCards />
-					<div className="px-4 lg:px-6"></div>
+		<div>
+			<SectionCards />
+			<div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-2">
+				<div>
+					<Card className="gap-0 pt-4 pb-0 overflow-hidden">
+						<CardHeader className="pb-2">
+							<CardTitle className="text-lg">
+								Recent users
+							</CardTitle>
+						</CardHeader>
+						<CardContent className="border-t p-0">
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<div>
+									<h5 className="text-base font-medium">
+										The Tom Media
+									</h5>
+									<p className="text-muted-foreground text-sm">
+										Director
+									</p>
+								</div>
+								<Badge>New</Badge>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<div>
+									<h5 className="text-base font-medium">
+										The Tom Media
+									</h5>
+									<p className="text-muted-foreground text-sm">
+										Director
+									</p>
+								</div>
+								<Badge>New</Badge>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<div>
+									<h5 className="text-base font-medium">
+										The Tom Media
+									</h5>
+									<p className="text-muted-foreground text-sm">
+										Director
+									</p>
+								</div>
+								<Badge>New</Badge>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<div>
+									<h5 className="text-base font-medium">
+										The Tom Media
+									</h5>
+									<p className="text-muted-foreground text-sm">
+										Director
+									</p>
+								</div>
+								<Badge>New</Badge>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<div>
+									<h5 className="text-base font-medium">
+										The Tom Media
+									</h5>
+									<p className="text-muted-foreground text-sm">
+										Director
+									</p>
+								</div>
+								<Badge>New</Badge>
+							</div>
+						</CardContent>
+					</Card>
+				</div>
+				<div>
+					<Card className="gap-0 pt-4 pb-0 overflow-hidden">
+						<CardHeader className="pb-2">
+							<CardTitle className="text-lg">
+								Recent PHCs
+							</CardTitle>
+						</CardHeader>
+						<CardContent className="border-t p-0">
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<h5 className="text-base font-medium">
+									Sango PHC
+								</h5>
+
+								<p className="text-muted-foreground text-sm">
+									6 months ago
+								</p>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<h5 className="text-base font-medium">
+									Sango PHC
+								</h5>
+
+								<p className="text-muted-foreground text-sm">
+									6 months ago
+								</p>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<h5 className="text-base font-medium">
+									Sango PHC
+								</h5>
+
+								<p className="text-muted-foreground text-sm">
+									6 months ago
+								</p>
+							</div>
+							<div className="flex items-center justify-between gap-2 py-4 px-6 hover:bg-accent">
+								<h5 className="text-base font-medium">
+									Sango PHC
+								</h5>
+
+								<p className="text-muted-foreground text-sm">
+									6 months ago
+								</p>
+							</div>
+						</CardContent>
+					</Card>
 				</div>
 			</div>
 		</div>

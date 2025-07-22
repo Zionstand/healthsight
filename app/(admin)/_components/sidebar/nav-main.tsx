@@ -20,7 +20,7 @@ export function NavMain({
 	items: {
 		title: string;
 		slug: string;
-		icon: Icon;
+		icon: any;
 	}[];
 }) {
 	const pathname = usePathname();

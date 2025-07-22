@@ -93,7 +93,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
 		<Sidebar className="bg-[#2D4052]" collapsible="offcanvas" {...props}>
 			<SidebarHeader>
-				<SidebarMenu>
+				<SidebarMenu className="pt-4">
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							asChild
