@@ -48,27 +48,27 @@ const data = {
 	navMain: [
 		{
 			title: "Dashboard",
-			slug: "/dashboard",
+			slug: "/admin/dashboard",
 			icon: CircleGauge,
 		},
 		{
 			title: "Users",
-			slug: "/users",
+			slug: "/admin/users",
 			icon: IconUsersGroup,
 		},
 		{
 			title: "Roles",
-			slug: "/roles",
+			slug: "/admin/roles",
 			icon: IconTag,
 		},
 		{
 			title: "PHCs",
-			slug: "/phcs",
+			slug: "/admin/phcs",
 			icon: IconHomePlus,
 		},
 		{
 			title: "Create Directors",
-			slug: "/admin/users/create",
+			slug: "/admin/directors/create",
 			icon: IconUsersPlus,
 		},
 		{

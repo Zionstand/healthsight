@@ -1,6 +1,5 @@
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./_components/sidebar/app-sidebar";
-import { SiteHeader } from "./_components/sidebar/site-header";
 import { ReactNode } from "react";
 
 export default function layout({ children }: { children: ReactNode }) {

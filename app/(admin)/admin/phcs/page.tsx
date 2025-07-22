@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import React from "react";
 import { PHCsTable } from "./_components/PHCsTable";
 import { IconHomePlus } from "@tabler/icons-react";
-import { SiteHeader } from "../_components/sidebar/site-header";
+import { SiteHeader } from "../../_components/sidebar/site-header";
 
 const page = () => {
 	return (

@@ -2,7 +2,7 @@ import { Separator } from "@/components/ui/separator";
 import React from "react";
 import { UsersTable } from "./_components/UsersTable";
 import { Card } from "@/components/ui/card";
-import { SiteHeader } from "../_components/sidebar/site-header";
+import { SiteHeader } from "../../_components/sidebar/site-header";
 import { IconUsersGroup } from "@tabler/icons-react";
 
 const page = () => {

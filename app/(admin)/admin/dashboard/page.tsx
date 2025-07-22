@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SectionCards } from "../_components/sidebar/section-cards";
+import { SectionCards } from "../../_components/sidebar/section-cards";
 import { Badge } from "@/components/ui/badge";
-import { SiteHeader } from "../_components/sidebar/site-header";
+import { SiteHeader } from "../../_components/sidebar/site-header";
 
 export default function Page() {
 	return (

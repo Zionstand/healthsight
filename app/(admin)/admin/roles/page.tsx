@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import React from "react";
 import { RolesTable } from "./_components/RolesTable";
-import { SiteHeader } from "../_components/sidebar/site-header";
+import { SiteHeader } from "../../_components/sidebar/site-header";
 import { Tag } from "lucide-react";
 
 const page = () => {
