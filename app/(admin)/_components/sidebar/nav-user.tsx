@@ -24,6 +24,7 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
 
 export function NavUser({
 	user,
@@ -41,9 +42,10 @@ export function NavUser({
 			<SidebarMenuItem>
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<SidebarMenuButton
+						<Button
+							variant={"ghost"}
 							size="lg"
-							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+							className="data-[state=open]:bg-gray-400 w-full hover:bg-gray-400 flex justify-start data-[state=open]:text-white"
 						>
 							<Avatar className="h-8 w-8 rounded-lg grayscale">
 								<AvatarImage
@@ -54,16 +56,16 @@ export function NavUser({
 									CN
 								</AvatarFallback>
 							</Avatar>
-							<div className="grid flex-1 text-left text-sm leading-tight">
+							<div className="grid flex-1 text-left text-white text-sm leading-tight">
 								<span className="truncate font-medium">
 									{user.name}
 								</span>
-								<span className="text-muted-foreground truncate text-xs">
+								<span className="text-muted truncate text-xs">
 									{user.email}
 								</span>
 							</div>
-							<IconDotsVertical className="ml-auto size-4" />
-						</SidebarMenuButton>
+							<IconDotsVertical className="ml-auto text-white size-4" />
+						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent
 						className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"

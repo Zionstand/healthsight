@@ -57,66 +57,64 @@ const items = [
 
 export const UsersTable = () => {
 	return (
-		<Card className="py-0 mt-8">
-			<Table>
-				<TableHeader>
-					<TableRow className="hover:bg-transparent h-14">
-						<TableHead>Name</TableHead>
-						<TableHead>Role</TableHead>
-						<TableHead>PHC</TableHead>
-						<TableHead>LGA</TableHead>
-						<TableHead>Status</TableHead>
-						<TableHead className="text-right">Actions</TableHead>
+		<Table>
+			<TableHeader>
+				<TableRow className="hover:bg-transparent h-14">
+					<TableHead>Name</TableHead>
+					<TableHead>Role</TableHead>
+					<TableHead>PHC</TableHead>
+					<TableHead>LGA</TableHead>
+					<TableHead>Status</TableHead>
+					<TableHead className="text-right">Actions</TableHead>
+				</TableRow>
+			</TableHeader>
+			<TableBody>
+				{items.map((item) => (
+					<TableRow className="h-20" key={item.id}>
+						<TableCell>
+							<div className="flex items-center gap-3">
+								<Image
+									className="rounded-full size-[35px] object-cover"
+									src={item.image}
+									width={1000}
+									height={1000}
+									alt={item.name}
+								/>
+								<p className="font-medium text-base">
+									{item.name}
+								</p>
+							</div>
+						</TableCell>
+						<TableCell>
+							<Badge>{item.role}</Badge>
+						</TableCell>
+						<TableCell>{item.phc}</TableCell>
+						<TableCell>{item.lga}</TableCell>
+						<TableCell>
+							<Badge
+								variant={
+									item.status === "approved"
+										? "success"
+										: "destructive"
+								}
+								className="capitalize"
+							>
+								{item.status}
+							</Badge>
+						</TableCell>
+						<TableCell>
+							<div className="flex items-center justify-end gap-0.5">
+								<Button size="icon">
+									<Pen />
+								</Button>
+								<Button size="icon" variant={"destructive"}>
+									<Trash />
+								</Button>
+							</div>
+						</TableCell>
 					</TableRow>
-				</TableHeader>
-				<TableBody>
-					{items.map((item) => (
-						<TableRow className="h-20" key={item.id}>
-							<TableCell>
-								<div className="flex items-center gap-3">
-									<Image
-										className="rounded-full size-[35px] object-cover"
-										src={item.image}
-										width={1000}
-										height={1000}
-										alt={item.name}
-									/>
-									<p className="font-medium text-base">
-										{item.name}
-									</p>
-								</div>
-							</TableCell>
-							<TableCell>
-								<Badge>{item.role}</Badge>
-							</TableCell>
-							<TableCell>{item.phc}</TableCell>
-							<TableCell>{item.lga}</TableCell>
-							<TableCell>
-								<Badge
-									variant={
-										item.status === "approved"
-											? "success"
-											: "destructive"
-									}
-									className="capitalize"
-								>
-									{item.status}
-								</Badge>
-							</TableCell>
-							<TableCell>
-								<div className="flex items-center justify-end gap-0.5">
-									<Button size="icon">
-										<Pen />
-									</Button>
-									<Button size="icon" variant={"destructive"}>
-										<Trash />
-									</Button>
-								</div>
-							</TableCell>
-						</TableRow>
-					))}
-				</TableBody>
-			</Table>
-		</Card>
+				))}
+			</TableBody>
+		</Table>
 	);
 };
