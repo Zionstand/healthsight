@@ -99,7 +99,7 @@ const data = {
 			icon: Calendar,
 		},
 		{
-			title: "Assessment",
+			title: "Assessments",
 			slug: "/director/assessments",
 			icon: SquareActivity,
 		},

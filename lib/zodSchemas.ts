@@ -100,10 +100,34 @@ export const createNewAssessmentSchema = z.object({
 	description: z.string().optional(),
 });
 
+export const assessmentSelectionSchema = z.object({
+	district: z.string().min(2, {
+		message: "District must be selected.",
+	}),
+	lga: z.string().min(2, {
+		message: "LGA must be selected.",
+	}),
+	phc: z.string().min(2, {
+		message: "PHC must be selected.",
+	}),
+	reportingQuarter: z.string().min(2, {
+		message: "Quarter must be selected.",
+	}),
+	reportingYear: z.string().min(2, {
+		message: "Year must be selected.",
+	}),
+	assessmentConductDate: z.string().min(2, {
+		message: "Start date must be selected.",
+	}),
+});
+
 export type LoginSchemaType = z.infer<typeof loginSchema>;
 export type RegisterSchemaType = z.infer<typeof registerSchema>;
 export type ForgotPasswordSchemaType = z.infer<typeof forgotPasswordSchema>;
 export type CreateUserSchemaType = z.infer<typeof createUserSchema>;
 export type CreateNewAssessmentSchemaType = z.infer<
 	typeof createNewAssessmentSchema
+>;
+export type AssessmentSelectionSchemaType = z.infer<
+	typeof assessmentSelectionSchema
 >;
