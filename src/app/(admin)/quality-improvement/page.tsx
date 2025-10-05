@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import QualityImprovementClient from "./QualityImprovementClient";
+import QualityImprovementClient from "@/components/quality-improvement/QualityImprovementClient";
 
 export const metadata: Metadata = {
   title: "Quality Improvement | HealthSight - SafeCare Assessment",

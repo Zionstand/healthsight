@@ -352,7 +352,7 @@ const AppSidebar: React.FC = () => {
                 }`}
               >
                 {isExpanded || isHovered || isMobileOpen ? (
-                  "Health Care"
+                  "HealthCare"
                 ) : (
                   <HorizontalDots className="h-4 w-4" />
                 )}
@@ -369,7 +369,7 @@ const AppSidebar: React.FC = () => {
                 }`}
               >
                 {isExpanded || isHovered || isMobileOpen ? (
-                  "System"
+                  "Settings"
                 ) : (
                   <HorizontalDots className="h-4 w-4" />
                 )}

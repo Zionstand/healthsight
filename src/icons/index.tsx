@@ -19,6 +19,7 @@ export {
   ArrowUp as ArrowUpIcon,
   Folder as FolderIcon,
   ArrowDown as ArrowDownIcon,
+  ArrowLeft as ArrowLeftIcon,
   ArrowRight as ArrowRightIcon,
   Users as GroupIcon,
   Package as BoxIconLine,

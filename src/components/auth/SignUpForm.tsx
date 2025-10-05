@@ -186,7 +186,7 @@ export default function SignUpForm() {
                   href="/auth/signin"
                   className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
                 >
-                  Sign In
+                  &nbsp; Sign In
                 </Link>
               </p>
             </div>
