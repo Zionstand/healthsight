@@ -80,7 +80,7 @@ const othersItems: NavItem[] = [
     name: "Configurations",
     subItems: [
       { name: "Primary HealthCenters", path: "/phcs", pro: false },
-      { name: "Assessment Questions", path: "/assessment-questions", pro: false },
+      { name: "Assessment Questions", path: "questions/assessment", pro: false },
     ],
   },
   {

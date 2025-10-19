@@ -1,5 +1,10 @@
 import PHCEditFormPage from "@/components/phcs/PHCEditFormPage";
 
-export default function EditPHCPage({ params }: { params: { id: string } }) {
-  return <PHCEditFormPage phcId={params.id} />;
+export default async function EditPHCPage({
+  params
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params;
+  return <PHCEditFormPage phcId={id} />;
 }
