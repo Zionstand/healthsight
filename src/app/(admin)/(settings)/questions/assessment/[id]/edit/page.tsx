@@ -1,5 +1,10 @@
 import QuestionEditFormPage from "@/components/assessment/QuestionEditFormPage";
 
-export default function EditQuestionPage({ params }: { params: { id: string } }) {
-  return <QuestionEditFormPage questionId={params.id} />;
+export default async function EditQuestionPage({
+  params
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params;
+  return <QuestionEditFormPage questionId={id} />;
 }
