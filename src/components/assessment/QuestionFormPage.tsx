@@ -3,8 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Assessment, assessmentApi } from "@/lib/api";
-import Button from "@/components/ui/button/Button";
-import InputField from "@/components/form/input/InputField";
 import TextArea from "@/components/form/input/TextArea";
 import Label from "@/components/form/Label";
 import { Card } from "@/components/ui/card";
@@ -13,7 +11,13 @@ import { ArrowLeftIcon } from "@/icons/index";
 export default function QuestionFormPage() {
   const router = useRouter();
   const [questions, setQuestions] = useState<Assessment[]>([]);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    question: string;
+    type: 'yes_no' | 'text' | 'multiple_choice';
+    section: string;
+    order: number;
+    parent_id: string;
+  }>({
     question: "",
     type: "yes_no",
     section: "",
@@ -85,13 +89,10 @@ export default function QuestionFormPage() {
           <div>
             <Label htmlFor="question">Question</Label>
             <TextArea
-              id="question"
-              name="question"
-              value={formData.question}
-              onChange={handleChange}
-              required
-              rows={3}
               placeholder="Enter the assessment question"
+              rows={3}
+              value={formData.question}
+              onChange={(e) => setFormData({ ...formData, question: e.target.value })}
             />
           </div>
 
@@ -114,28 +115,31 @@ export default function QuestionFormPage() {
 
             <div>
               <Label htmlFor="order">Order</Label>
-              <InputField
+              <input
+                type="number"
                 id="order"
                 name="order"
-                type="number"
                 value={formData.order}
                 onChange={handleChange}
                 required
                 min="1"
+                className="h-11 w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm shadow-theme-xs text-gray-800 border-gray-300 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:focus:border-brand-800"
               />
             </div>
           </div>
 
           <div>
             <Label htmlFor="section">Section</Label>
-            <InputField
+            <input
               type="text"
+              id="section"
               name="section"
               value={formData.section}
               onChange={handleChange}
               placeholder="Enter section name"
               required
               list="sections-list"
+              className="h-11 w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm shadow-theme-xs text-gray-800 border-gray-300 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:focus:border-brand-800"
             />
             <datalist id="sections-list">
               {sections.map((section) => (
@@ -164,9 +168,13 @@ export default function QuestionFormPage() {
           </div>
 
           <div className="flex gap-3 pt-4">
-            <Button type="submit" disabled={loading}>
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-5 py-3.5 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300 disabled:cursor-not-allowed disabled:opacity-50"
+            >
               {loading ? "Creating..." : "Create Question"}
-            </Button>
+            </button>
             <button
               type="button"
               onClick={() => router.back()}

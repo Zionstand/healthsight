@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   description: "View comprehensive reports and analytics dashboards",
 };
 
+// Disable static generation for this page since it contains client-side only components
+export const dynamic = 'force-dynamic';
+
 // Parse the Power BI embed URL to extract reportId
 // URL: https://app.powerbi.com/view?r=eyJrIjoiYWM4NDZmZjMtYWU5OC00OWYwLTgxNWEtODM1NzgwYWQxYTg4IiwidCI6IjJkZjMyNDhlLTc5YTItNGI5NC1iNzM1LTA1NTZkMTVhNTkzZiJ9&pageName=f87eebf6820a8b10ad58
 const POWER_BI_EMBED_URL = "https://app.powerbi.com/view?r=eyJrIjoiYWM4NDZmZjMtYWU5OC00OWYwLTgxNWEtODM1NzgwYWQxYTg4IiwidCI6IjJkZjMyNDhlLTc5YTItNGI5NC1iNzM1LTA1NTZkMTVhNTkzZiJ9&pageName=f87eebf6820a8b10ad58";

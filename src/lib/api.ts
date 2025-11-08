@@ -26,6 +26,7 @@ export interface PHC {
   id: string;
   name: string;
   lga_id: string;
+  district_id: string;
 }
 
 // Assessment types
@@ -174,6 +175,7 @@ export const assessmentApi = {
     apiClient.post<{ success: boolean }>('/assessments/submit', submission),
   getAssessmentHistory: (phcId: string) =>
     apiClient.get<any[]>(`/assessments/history/${phcId}`),
+  getQuestion: (id: string) => apiClient.get<Assessment>(`/assessments/questions/${id}`),
   createQuestion: (questionData: Partial<Assessment>) =>
     apiClient.post<Assessment>('/assessments/questions', questionData),
   updateQuestion: (id: string, questionData: Partial<Assessment>) =>
@@ -234,6 +236,7 @@ export const userApi = {
     const query = params ? `?${new URLSearchParams(params)}` : '';
     return apiClient.get<User[]>(`/users${query}`);
   },
+  getUser: (id: string) => apiClient.get<User>(`/users/${id}`),
   createUser: (userData: Partial<User>) => apiClient.post<User>('/users', userData),
   updateUser: (id: string, userData: Partial<User>) =>
     apiClient.put<User>(`/users/${id}`, userData),
@@ -246,6 +249,7 @@ export const userApi = {
 // Role management API functions
 export const roleApi = {
   getRoles: () => apiClient.get<Role[]>('/roles'),
+  getRole: (id: string) => apiClient.get<Role>(`/roles/${id}`),
   createRole: (roleData: Partial<Role>) => apiClient.post<Role>('/roles', roleData),
   updateRole: (id: string, roleData: Partial<Role>) =>
     apiClient.put<Role>(`/roles/${id}`, roleData),
@@ -258,6 +262,7 @@ export const phcApi = {
     const query = lgaId ? `?lga_id=${lgaId}` : '';
     return apiClient.get<PHC[]>(`/phcs${query}`);
   },
+  getPHC: (id: string) => apiClient.get<PHC>(`/phcs/${id}`),
   createPHC: (phcData: Partial<PHC>) => apiClient.post<PHC>('/phcs', phcData),
   updatePHC: (id: string, phcData: Partial<PHC>) =>
     apiClient.put<PHC>(`/phcs/${id}`, phcData),
