@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 interface DistrictOverviewProps {
-  userRole: string;
+  userRole: string | undefined;
 }
 
 export default function DistrictOverview({ userRole }: DistrictOverviewProps) {

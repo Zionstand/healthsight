@@ -118,8 +118,8 @@ export default function ApiTestPage() {
                 Backend Required
               </h3>
               <p className="mt-1 text-sm text-yellow-700 dark:text-yellow-300">
-                These tests require the Nest.js backend to be running at{" "}
-                <code>http://localhost:3001</code>. If tests fail, ensure the backend is running and endpoints match the expected API structure.
+                These tests require the backend to be running at{" "}
+                <code>{process.env.NEXT_PUBLIC_API_URL}</code>. If tests fail, ensure the backend is running and endpoints match the expected API structure.
               </p>
             </div>
           </div>

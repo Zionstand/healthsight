@@ -4,7 +4,7 @@ import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface HealthMetricsProps {
-  userRole: string;
+  userRole: string | undefined;
 }
 
 interface MetricCardProps {

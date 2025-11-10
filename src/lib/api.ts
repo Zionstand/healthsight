@@ -56,7 +56,7 @@ export interface AssessmentSubmission {
 // User types
 export interface User {
   id: string;
-  full_name: string;
+  fullName: string;
   email: string;
   role: string;
   district_id?: string;
@@ -222,11 +222,11 @@ export const qualityApi = {
 // Authentication API functions
 export const authApi = {
   login: (email: string, password: string) =>
-    apiClient.post<{ user: User; token: string }>('/auth/login', { email, password }),
+    apiClient.post<{ user: User; access_token: string }>('/auth/login', { username: email, password }),
   register: (userData: Partial<User> & { password: string }) =>
-    apiClient.post<{ user: User; token: string }>('/auth/register', userData),
+    apiClient.post<{ user: User; access_token: string }>('/auth/register', userData),
   logout: () => apiClient.post('/auth/logout'),
-  getCurrentUser: () => apiClient.get<User>('/auth/me'),
+  getCurrentUser: () => apiClient.get<User>('/auth/profile'),
   refreshToken: () => apiClient.post<{ token: string }>('/auth/refresh'),
 };
 

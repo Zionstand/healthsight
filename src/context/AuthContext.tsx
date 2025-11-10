@@ -57,8 +57,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const response = await authApi.login(email, password);
       
       if (response.success && response.data) {
-        const { user: userData, token } = response.data;
-        setAuthToken(token);
+        const { user: userData, access_token } = response.data;
+        setAuthToken(access_token);
         setUser(userData);
         setIsLoading(false);
         return { success: true };
@@ -84,8 +84,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const response = await authApi.register(userData);
       
       if (response.success && response.data) {
-        const { user: userData, token } = response.data;
-        setAuthToken(token);
+        const { user: userData, access_token } = response.data;
+        setAuthToken(access_token);
         setUser(userData);
         setIsLoading(false);
         return { success: true };

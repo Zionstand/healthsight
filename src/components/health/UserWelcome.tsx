@@ -9,7 +9,7 @@ interface User {
 }
 
 interface UserWelcomeProps {
-  user: User;
+  user: User | null;
 }
 
 export default function UserWelcome({ user }: UserWelcomeProps) {
@@ -21,12 +21,12 @@ export default function UserWelcome({ user }: UserWelcomeProps) {
       .toUpperCase();
   };
 
-  const displayName = user.full_name || user.fullName || "User";
+  const displayName = user?.fullName || "Unknown";
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white md:text-3xl">
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white md:text-3xl capitalize ">
           Welcome, {displayName}
         </h1>
         <p className="mt-1 text-gray-600 dark:text-gray-400">
@@ -38,11 +38,11 @@ export default function UserWelcome({ user }: UserWelcomeProps) {
           {getInitials(displayName)}
         </div>
         <div className="hidden sm:block">
-          <p className="font-medium text-gray-900 dark:text-white">
+          <p className="font-medium text-gray-900 dark:text-white capitalize">
             {displayName}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 capitalize">
-            {user.role}
+            {user?.role || "Unknown"}
           </p>
         </div>
       </div>

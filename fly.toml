@@ -7,6 +7,14 @@ app = 'healthsight'
 primary_region = 'arn'
 
 [build]
+  [build.args]
+    NEXT_PUBLIC_API_URL = "https://healthsightapi.fly.dev"
+
+[env]
+  NEXT_PUBLIC_API_URL = "https://healthsightapi.fly.dev"
+
+# If you want to change the API URL without modifying the fly.toml, you can use Fly secrets:
+# fly secrets set NEXT_PUBLIC_API_URL=https://healthsightapi.fly.dev/api -a healthsight
 
 [http_service]
   internal_port = 3000

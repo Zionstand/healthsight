@@ -11,14 +11,8 @@ import UserWelcome from "@/components/health/UserWelcome";
 export default function HealthDashboard() {
   const { user, isLoading } = useAuth();
 
-  // Mock user data for development when not connected to real API
-  const mockUser = {
-    fullName: "Dr. Femi Adeyeye",
-    role: "director", // or "user", "admin"
-  };
-
-  const currentUser = user || mockUser;
-  const isDirector = currentUser.role === "director";
+  const currentUser = user;
+  const isDirector = currentUser?.role === "director";
 
   if (isLoading) {
     return (
@@ -42,10 +36,10 @@ export default function HealthDashboard() {
       )}
 
       {/* Health Metrics */}
-      <HealthMetrics userRole={currentUser.role} />
+      <HealthMetrics userRole={currentUser?.role} />
 
       {/* District Overview / Upcoming Appointments */}
-      <DistrictOverview userRole={currentUser.role} />
+      <DistrictOverview userRole={currentUser?.role} />
     </div>
   );
 }

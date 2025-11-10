@@ -22,20 +22,38 @@ export default function SignUpForm() {
   const { register } = useAuth();
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
 
-    let userData: Partial<User> & { password: string } = {
-      "full_name": "string",
-      "password": "string",
-      "email": "string",
-      "role": "string",
-      "district_id": "string",
-      "lga_id": "string",
-      "phc_id": "string",
+    // Get form data
+    const formData = new FormData(e.currentTarget);
+    const firstName = formData.get("fname") as string;
+    const lastName = formData.get("lname") as string;
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+
+    // Validate required fields
+    if (!firstName || !lastName || !email || !password) {
+      setError("All fields are required");
+      setIsLoading(false);
+      return;
     }
+
+    if (!isChecked) {
+      setError("Please agree to the Terms and Conditions");
+      setIsLoading(false);
+      return;
+    }
+
+    // Prepare user data matching the backend RegisterDto
+    const userData = {
+      username: email, // Using email as username
+      email: email,
+      password: password,
+      fullName: `${firstName} ${lastName}`,
+    };
 
     try {
       const result = await register(userData);
@@ -43,7 +61,7 @@ export default function SignUpForm() {
       if (result.success) {
         router.push("/");
       } else {
-        setError(result.error || "Invalid email or password");
+        setError(result.error || "Registration failed. Please try again.");
       }
     } catch (err) {
       setError("An unexpected error occurred. Please try again.");
@@ -139,6 +157,8 @@ export default function SignUpForm() {
                     <Input
                       placeholder="Enter your password"
                       type={showPassword ? "text" : "password"}
+                      id="password"
+                      name="password"
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}

@@ -39,5 +39,4 @@ function AdminLayout({
   );
 }
 
-export default AdminLayout;
-// export default withAuth(AdminLayout);
+export default withAuth(AdminLayout);
