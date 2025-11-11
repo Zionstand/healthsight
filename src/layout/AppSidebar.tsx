@@ -79,7 +79,9 @@ const othersItems: NavItem[] = [
     icon: <BoxCubeIcon className="h-5 w-5" />,
     name: "Configurations",
     subItems: [
-      { name: "Primary HealthCenters", path: "/phcs", pro: false },
+      { name: "Districts", path: "/districts", pro: false },
+      { name: "Local Government Areas", path: "/lgas", pro: false },
+      { name: "Primary Health Centers", path: "/phcs", pro: false },
       { name: "Assessment Questions", path: "questions/assessment", pro: false },
     ],
   },

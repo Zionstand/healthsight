@@ -33,7 +33,7 @@ function MetricCard({ icon, value, label, bgColor = "bg-blue-600" }: MetricCardP
 }
 
 export default function HealthMetrics({ userRole }: HealthMetricsProps) {
-  const isDirector = userRole === "director";
+  const isDirector = true //userRole === "director";
 
   // Mock data - would come from API
   const directorStats = {
@@ -45,16 +45,16 @@ export default function HealthMetrics({ userRole }: HealthMetricsProps) {
 
   const generalMetrics = isDirector
     ? [
-        { value: 45, label: "Total Patients Today" },
-        { value: 28, label: "District Appointments" },
-        { value: 12, label: "Active PHCs" },
-        { value: 6, label: "Emergency Cases" },
+        { value: 0, label: "Total Patients Today" },
+        { value: 0, label: "District Appointments" },
+        { value: 0, label: "Active PHCs" },
+        { value: 0, label: "Emergency Cases" },
       ]
     : [
-        { value: 15, label: "Patients Today" },
-        { value: 8, label: "Scheduled Appointments" },
-        { value: 5, label: "Tasks Pending" },
-        { value: 2, label: "Emergency Cases" },
+        { value: 0, label: "Patients Today" },
+        { value: 0, label: "Scheduled Appointments" },
+        { value: 0, label: "Tasks Pending" },
+        { value: 0, label: "Emergency Cases" },
       ];
 
   return (

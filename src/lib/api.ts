@@ -19,14 +19,14 @@ export interface District {
 export interface LGA {
   id: string;
   name: string;
-  district_id: string;
+  districtId: number;
 }
 
 export interface PHC {
   id: string;
   name: string;
-  lga_id: string;
-  district_id: string;
+  lgaId: number;
+  districtId: number;
 }
 
 // Assessment types
@@ -152,6 +152,13 @@ class ApiClient {
     });
   }
 
+  async patch<T>(endpoint: string, data?: any): Promise<ApiResponse<T>> {
+    return this.request<T>(endpoint, {
+      method: 'PATCH',
+      body: data ? JSON.stringify(data) : undefined,
+    });
+  }
+
   async delete<T>(endpoint: string): Promise<ApiResponse<T>> {
     return this.request<T>(endpoint, { method: 'DELETE' });
   }
@@ -162,8 +169,25 @@ export const apiClient = new ApiClient(API_BASE_URL);
 
 // Location API functions
 export const locationApi = {
+  // District operations
   getDistricts: () => apiClient.get<District[]>('/locations/districts'),
+  getDistrict: (id: string) => apiClient.get<District>(`/locations/districts/${id}`),
+  createDistrict: (districtData: Partial<District>) =>
+    apiClient.post<District>('/locations/districts', districtData),
+  updateDistrict: (id: string, districtData: Partial<District>) =>
+    apiClient.patch<District>(`/locations/districts/${id}`, districtData),
+  deleteDistrict: (id: string) => apiClient.delete(`/locations/districts/${id}`),
+
+  // LGA operations
   getLGAs: (districtId: string) => apiClient.get<LGA[]>(`/locations/districts/${districtId}/lgas`),
+  getAllLGAs: () => apiClient.get<LGA[]>('/locations/lgas'),
+  getLGA: (id: string) => apiClient.get<LGA>(`/locations/lgas/${id}`),
+  createLGA: (lgaData: Partial<LGA>) => apiClient.post<LGA>('/locations/lgas', lgaData),
+  updateLGA: (id: string, lgaData: Partial<LGA>) =>
+    apiClient.patch<LGA>(`/locations/lgas/${id}`, lgaData),
+  deleteLGA: (id: string) => apiClient.delete(`/locations/lgas/${id}`),
+
+  // PHC operations
   getPHCs: (lgaId: string) => apiClient.get<PHC[]>(`/locations/lgas/${lgaId}/phcs`),
 };
 
@@ -260,13 +284,13 @@ export const roleApi = {
 export const phcApi = {
   getPHCs: (lgaId?: string) => {
     const query = lgaId ? `?lga_id=${lgaId}` : '';
-    return apiClient.get<PHC[]>(`/phcs${query}`);
+    return apiClient.get<PHC[]>(`/locations/phcs${query}`);
   },
-  getPHC: (id: string) => apiClient.get<PHC>(`/phcs/${id}`),
-  createPHC: (phcData: Partial<PHC>) => apiClient.post<PHC>('/phcs', phcData),
+  getPHC: (id: string) => apiClient.get<PHC>(`/locations/phcs/${id}`),
+  createPHC: (phcData: Partial<PHC>) => apiClient.post<PHC>('/locations/phcs', phcData),
   updatePHC: (id: string, phcData: Partial<PHC>) =>
-    apiClient.put<PHC>(`/phcs/${id}`, phcData),
-  deletePHC: (id: string) => apiClient.delete(`/phcs/${id}`),
+    apiClient.patch<PHC>(`/locations/phcs/${id}`, phcData),
+  deletePHC: (id: string) => apiClient.delete(`/locations/phcs/${id}`),
 };
 
 // Reports API functions

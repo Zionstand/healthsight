@@ -9,7 +9,7 @@ interface DistrictOverviewProps {
 }
 
 export default function DistrictOverview({ userRole }: DistrictOverviewProps) {
-  const isDirector = userRole === "director";
+  const isDirector = true // userRole === "director";
 
   // Mock data - would come from API
   const districtData = [

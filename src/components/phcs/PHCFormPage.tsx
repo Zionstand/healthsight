@@ -51,7 +51,8 @@ export default function PHCFormPage() {
     try {
       const phcData = {
         name: formData.name,
-        lga_id: formData.lga_id,
+        lgaId: parseInt(formData.lga_id),
+        districtId: parseInt(formData.district_id),
       };
 
       const response = await phcApi.createPHC(phcData);
