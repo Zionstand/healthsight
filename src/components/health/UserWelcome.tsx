@@ -1,11 +1,12 @@
 "use client";
 
+import { Role } from "@/lib/api";
 import React from "react";
 
 interface User {
   full_name?: string;
   fullName?: string;
-  role: string;
+  role: Role;
 }
 
 interface UserWelcomeProps {
@@ -42,7 +43,7 @@ export default function UserWelcome({ user }: UserWelcomeProps) {
             {displayName}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 capitalize">
-            {user?.role || "Unknown"}
+            {user?.role?.name || "Unknown"}
           </p>
         </div>
       </div>

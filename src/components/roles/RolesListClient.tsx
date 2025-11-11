@@ -30,11 +30,24 @@ export default function RolesListClient() {
     setLoading(false);
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this role?")) return;
+  const handleDelete = async (id: string, role: Role) => {
+    if (role.isSystem) {
+      alert("System roles cannot be deleted");
+      return;
+    }
+
+    if (role.userCount && role.userCount > 0) {
+      alert(`Cannot delete role "${role.name}" because it has ${role.userCount} user(s) assigned`);
+      return;
+    }
+
+    if (!confirm(`Are you sure you want to delete the role "${role.name}"?`)) return;
+
     const response = await roleApi.deleteRole(id);
     if (response.success) {
       fetchRoles();
+    } else {
+      alert(response.error || "Failed to delete role");
     }
   };
 
@@ -77,45 +90,67 @@ export default function RolesListClient() {
             <Card key={role.id}>
               <div className="p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                      <CheckIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white capitalize">
                         {role.name}
                       </h3>
-                      {role.description && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                          {role.description}
-                        </p>
+                      {role.isSystem && (
+                        <span className="px-2 py-0.5 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-xs font-medium rounded">
+                          System
+                        </span>
                       )}
                     </div>
+                    {role.description && (
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {role.description}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                {role.permissions && role.permissions.length > 0 && (
-                  <div className="mb-4">
-                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-2">
-                      Permissions
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {role.permissions.slice(0, 3).map((permission, index) => (
-                        <span
-                          key={index}
-                          className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-xs rounded text-gray-700 dark:text-gray-300"
-                        >
-                          {permission}
-                        </span>
-                      ))}
-                      {role.permissions.length > 3 && (
-                        <span className="px-2 py-1 text-xs text-gray-500">
-                          +{role.permissions.length - 3} more
-                        </span>
-                      )}
+                <div className="space-y-3 mb-4">
+                  {/* Stats */}
+                  <div className="flex items-center gap-4 text-sm">
+                    <div className="flex items-center gap-1">
+                      <CheckIcon className="h-4 w-4 text-gray-400" />
+                      <span className="text-gray-600 dark:text-gray-400">
+                        {role.permissions?.length || 0} permissions
+                      </span>
                     </div>
+                    {role.userCount !== undefined && (
+                      <div className="flex items-center gap-1">
+                        <span className="text-gray-600 dark:text-gray-400">
+                          {role.userCount} user{role.userCount !== 1 ? 's' : ''}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
+
+                  {/* Permission Preview */}
+                  {role.permissions && role.permissions.length > 0 && (
+                    <div>
+                      <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-2">
+                        Permissions
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {role.permissions.slice(0, 4).map((permission, index) => (
+                          <span
+                            key={index}
+                            className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-xs rounded text-gray-700 dark:text-gray-300 font-mono"
+                          >
+                            {permission.split(':')[0]}:{permission.split(':')[1]}
+                          </span>
+                        ))}
+                        {role.permissions.length > 4 && (
+                          <span className="px-2 py-1 text-xs text-gray-500 font-medium">
+                            +{role.permissions.length - 4}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
 
                 <div className="flex gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
                   <button
@@ -126,8 +161,13 @@ export default function RolesListClient() {
                     Edit
                   </button>
                   <button
-                    onClick={() => handleDelete(role.id)}
-                    className="flex-1 px-3 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors text-sm font-medium"
+                    onClick={() => handleDelete(role.id, role)}
+                    disabled={role.isSystem}
+                    className={`flex-1 px-3 py-2 rounded-lg transition-colors text-sm font-medium ${
+                      role.isSystem
+                        ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed'
+                        : 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40'
+                    }`}
                   >
                     <TrashBinIcon className="h-4 w-4 inline mr-1" />
                     Delete

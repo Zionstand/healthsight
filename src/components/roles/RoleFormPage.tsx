@@ -8,30 +8,35 @@ import InputField from "@/components/form/input/InputField";
 import TextArea from "@/components/form/input/TextArea";
 import Label from "@/components/form/Label";
 import { Card } from "@/components/ui/card";
-import { ArrowLeftIcon, PlusIcon, TrashBinIcon } from "@/icons/index";
+import { ArrowLeftIcon } from "@/icons/index";
+import PermissionSelector from "./PermissionSelector";
 
 export default function RoleFormPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     description: "",
-    permissions: [] as string[],
+    permissionIds: [] as number[],
   });
-  const [newPermission, setNewPermission] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       const response = await roleApi.createRole(formData);
 
       if (response.success) {
         router.push("/roles");
+      } else {
+        setError(response.error || "Failed to create role");
       }
     } catch (error) {
       console.error("Error creating role:", error);
+      setError("An unexpected error occurred");
     } finally {
       setLoading(false);
     }
@@ -44,20 +49,10 @@ export default function RoleFormPage() {
     });
   };
 
-  const addPermission = () => {
-    if (newPermission.trim()) {
-      setFormData({
-        ...formData,
-        permissions: [...formData.permissions, newPermission.trim()],
-      });
-      setNewPermission("");
-    }
-  };
-
-  const removePermission = (index: number) => {
+  const handlePermissionsChange = (permissionIds: number[]) => {
     setFormData({
       ...formData,
-      permissions: formData.permissions.filter((_, i) => i !== index),
+      permissionIds,
     });
   };
 
@@ -73,101 +68,75 @@ export default function RoleFormPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Create New Role</h1>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-            Define a new role with permissions
+            Define a new role with specific permissions
           </p>
         </div>
       </div>
 
-      <Card>
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div>
-            <Label htmlFor="name">Role Name</Label>
-            <InputField
-              id="name"
-              name="name"
-              type="text"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              placeholder="e.g., PHC Officer, District Director"
-            />
-          </div>
+      {error && (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+          <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+        </div>
+      )}
 
-          <div>
-            <Label htmlFor="description">Description</Label>
-            <TextArea
-              id="description"
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              rows={3}
-              placeholder="Describe this role and its responsibilities"
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <Card>
+          <div className="p-6 space-y-4">
+            <div>
+              <Label htmlFor="name">Role Name</Label>
+              <InputField
+                id="name"
+                name="name"
+                type="text"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                placeholder="e.g., PHC Officer, LGA Coordinator"
+              />
+            </div>
 
-          <div>
-            <Label>Permissions</Label>
-            <div className="space-y-2">
-              <div className="flex gap-2">
-                <InputField
-                  type="text"
-                  value={newPermission}
-                  onChange={(e) => setNewPermission(e.target.value)}
-                  placeholder="Add permission (e.g., manage_users)"
-                  onKeyPress={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      addPermission();
-                    }
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={addPermission}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-                >
-                  <PlusIcon className="h-5 w-5" />
-                </button>
-              </div>
-
-              {formData.permissions.length > 0 && (
-                <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 space-y-2">
-                  {formData.permissions.map((permission, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 px-3 py-2 rounded"
-                    >
-                      <span className="text-sm text-gray-900 dark:text-white">
-                        {permission}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => removePermission(index)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400"
-                      >
-                        <TrashBinIcon className="h-4 w-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+            <div>
+              <Label htmlFor="description">Description</Label>
+              <TextArea
+                id="description"
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+                rows={3}
+                placeholder="Describe this role and its responsibilities"
+              />
             </div>
           </div>
+        </Card>
 
-          <div className="flex gap-3 pt-4">
-            <Button type="submit" disabled={loading}>
-              {loading ? "Creating..." : "Create Role"}
-            </Button>
-            <button
-              type="button"
-              onClick={() => router.back()}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
-            >
-              Cancel
-            </button>
+        <Card>
+          <div className="p-6">
+            <div className="mb-4">
+              <Label>Assign Permissions</Label>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                Select the permissions this role should have. You can search and filter by resource type.
+              </p>
+            </div>
+            <PermissionSelector
+              selectedPermissions={formData.permissionIds}
+              onChange={handlePermissionsChange}
+            />
           </div>
-        </form>
-      </Card>
+        </Card>
+
+        <div className="flex gap-3">
+          <Button type="submit" disabled={loading || !formData.name}>
+            {loading ? "Creating..." : "Create Role"}
+          </Button>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

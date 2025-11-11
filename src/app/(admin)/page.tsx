@@ -12,7 +12,7 @@ export default function HealthDashboard() {
   const { user, isLoading } = useAuth();
 
   const currentUser = user;
-  const isDirector = currentUser?.role === "director";
+  const isDirector = currentUser?.role?.name === "director";
 
   if (isLoading) {
     return (
@@ -36,10 +36,10 @@ export default function HealthDashboard() {
       )}
 
       {/* Health Metrics */}
-      <HealthMetrics userRole={currentUser?.role} />
+      <HealthMetrics userRole={currentUser?.role?.name} />
 
       {/* District Overview / Upcoming Appointments */}
-      <DistrictOverview userRole={currentUser?.role} />
+      <DistrictOverview userRole={currentUser?.role?.name} />
     </div>
   );
 }

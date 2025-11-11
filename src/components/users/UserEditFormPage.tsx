@@ -18,7 +18,7 @@ export default function UserEditFormPage({ userId }: UserEditFormPageProps) {
   const [formData, setFormData] = useState({
     full_name: "",
     email: "",
-    role: "",
+    role_id: 0,
     password: "",
     district_id: "",
     lga_id: "",
@@ -54,9 +54,9 @@ export default function UserEditFormPage({ userId }: UserEditFormPageProps) {
     if (response.success && response.data) {
       const user = response.data;
       setFormData({
-        full_name: user.full_name || "",
+        full_name: user.fullName || "",
         email: user.email || "",
-        role: user.role || "",
+        role_id: user.roleId || 0,
         password: "",
         district_id: user.district_id || "",
         lga_id: user.lga_id || "",
@@ -186,7 +186,7 @@ export default function UserEditFormPage({ userId }: UserEditFormPageProps) {
             <select
               id="role"
               name="role"
-              value={formData.role}
+              value={formData.role_id}
               onChange={handleChange}
               required
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"

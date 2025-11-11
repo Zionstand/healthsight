@@ -1,6 +1,6 @@
 // API configuration and utilities for connecting to the Nest.js backend
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
 
 // API response types
 export interface ApiResponse<T = any> {
@@ -58,7 +58,8 @@ export interface User {
   id: string;
   fullName: string;
   email: string;
-  role: string;
+  role: Role;
+  roleId?: number;
   district_id?: string;
   lga_id?: string;
   phc_id?: string;
@@ -66,13 +67,33 @@ export interface User {
   created_at?: string;
 }
 
+// Permission types
+export interface Permission {
+  id: number;
+  name: string;
+  resource: string;
+  action: string;
+  scope: string;
+  description?: string;
+}
+
+export interface PermissionGroup {
+  resource: string;
+  label: string;
+  permissions: Permission[];
+}
+
 // Role types
 export interface Role {
   id: string;
   name: string;
   description?: string;
-  permissions?: string[];
-  created_at?: string;
+  isSystem?: boolean;
+  userCount?: number;
+  permissions?: string[];  // Array of permission names
+  permissionDetails?: Permission[];  // Full permission objects
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 // Generic API client
@@ -112,8 +133,24 @@ class ApiClient {
       }
 
       const response = await fetch(url, config);
-      
+
       if (!response.ok) {
+        // Handle 401 Unauthorized - redirect to login
+        if (response.status === 401) {
+          // Clear auth token
+          localStorage.removeItem('auth_token');
+
+          // Redirect to login page
+          if (typeof window !== 'undefined') {
+            window.location.href = '/auth/signin';
+          }
+
+          return {
+            success: false,
+            error: 'Unauthorized. Please sign in again.',
+          };
+        }
+
         const errorData = await response.json().catch(() => ({}));
         return {
           success: false,
@@ -165,7 +202,7 @@ class ApiClient {
 }
 
 // Create API client instance
-export const apiClient = new ApiClient(API_BASE_URL);
+export const apiClient = new ApiClient(String(API_BASE_URL));
 
 // Location API functions
 export const locationApi = {
@@ -274,10 +311,24 @@ export const userApi = {
 export const roleApi = {
   getRoles: () => apiClient.get<Role[]>('/roles'),
   getRole: (id: string) => apiClient.get<Role>(`/roles/${id}`),
-  createRole: (roleData: Partial<Role>) => apiClient.post<Role>('/roles', roleData),
-  updateRole: (id: string, roleData: Partial<Role>) =>
-    apiClient.put<Role>(`/roles/${id}`, roleData),
+  createRole: (roleData: { name: string; description?: string; permissionIds?: number[] }) =>
+    apiClient.post<Role>('/roles', roleData),
+  updateRole: (id: string, roleData: { name?: string; description?: string; permissionIds?: number[] }) =>
+    apiClient.patch<Role>(`/roles/${id}`, roleData),
   deleteRole: (id: string) => apiClient.delete(`/roles/${id}`),
+  assignPermissions: (id: string, permissionIds: number[]) =>
+    apiClient.post<Role>(`/roles/${id}/permissions`, { permissionIds }),
+};
+
+// Permission management API functions
+export const permissionApi = {
+  getPermissions: (grouped?: boolean) => {
+    const query = grouped ? '?grouped=true' : '';
+    return apiClient.get<Permission[] | PermissionGroup[]>(`/permissions${query}`);
+  },
+  getPermissionsByResource: (resource: string) =>
+    apiClient.get<Permission[]>(`/permissions/resource/${resource}`),
+  getResources: () => apiClient.get<string[]>('/permissions/resources'),
 };
 
 // PHC management API functions
